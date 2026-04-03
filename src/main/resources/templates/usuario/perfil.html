@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<nav class="navbar bg-body-tertiary">
+    <div class="container-fluid">
+        <a class="navbar-brand">LibroMax</a>
+
+        <form th:action="@{/logout}" method="post">
+
+            <button type="submit" class="btn btn-primary m-2">Cerrar sesión</button>
+        </form>
+
+    </div>
+</nav>
+
+<div class=" vh-100 justify-content-center align-items-center text-center p-5">
+
+    <h1>Bienvenido usuario</h1>
+
+    <h2>Facturas</h2>
+
+    <h4 class="mt-2">A continuación se presentan todos los libros solicitados por clientes</h4>
+
+    <form th:action="@{/factura/lista}" th:object="${factura}" method="get">
+
+        <label>Ingrese el nombre de la persona para filtrar las facturas</label>
+
+        <div class="d-flex justify-content-cente align-items-center gap-4 m-2">
+
+            <input class="form-control" name="buscarnombre" placeholder="Ingrese el nombre">
+            <button class="btn btn-danger">Filtrar</button>
+
+        </div>
+
+
+
+    </form>
+
+    <a class="btn btn-success m-4" th:href="@{/factura/registro}">Crear nueva factura</a>
+
+    <div class="table-responsive">
+
+    <table class="table">
+
+        <thead class="table-dark">
+
+            <tr>
+
+                <td>ID</td>
+                <td>Nombre</td>
+                <td>Libro</td>
+                <td>Editar</td>
+                <td>Eliminar</td>
+
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        <tr th:each=" fac : ${factura}">
+
+            <td th:text="${fac.id}">ID</td>
+            <td th:text="${fac.nombre}">Nombre</td>
+            <td th:text="${fac.libros.id}"></td>
+            <td>
+                <a class="btn btn-secondary" th:href="@{/factura/editar/{id}(id = ${fac.id})}">Editar</a>
+            </td>
+            <td>
+
+                <a class="btn btn-danger" th:href="@{/factura/eliminar/{id}(id = ${fac.id})}">Eliminar</a>
+
+            </td>
+
+        </tr>
+
+
+        </tbody>
+
+    </table>
+    </div>
+
+
+
+
+</div>
+
+
+</body>
+</html>

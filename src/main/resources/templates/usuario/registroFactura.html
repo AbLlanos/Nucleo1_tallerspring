@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<nav class="navbar bg-body-tertiary">
+    <div class="container-fluid">
+        <a class="navbar-brand">LibroMax</a>
+        <form class="d-flex" role="search">
+            <a th:href="@{/factura/lista}" class="btn btn-primary m-2">Regresar</a>
+        </form>
+    </div>
+</nav>
+
+<div class="d-flex vh-100 justify-content-center align-items-center text-center bg-dark">
+
+    <div class="mb-5 mt-5 p-5 rounded bg-light">
+
+
+        <form th:action="@{/factura/guardar}" th:object="${factura}" method="post">
+
+            <h1>Registro de factura</h1>
+
+            <h4 class="mt-4">Debe llenar todos los campos</h4>
+
+            <input type="hidden" th:field="*{id}">
+
+            <div class="m-2">
+
+                <label> Ingrese el nombre de la persona que recibirá el libro</label>
+                <input class="form-control" th:field="*{nombre}">
+
+                <span class="text-danger" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></span>
+
+
+            </div>
+
+            <div class="m-2">
+
+                <label>Seleccione el libro</label>
+
+                <select class="form-control" name="libro">
+                    <option th:each="lib : ${libro}"
+                            th:value="${lib.id}"
+                            th:text="${lib.titulo}"
+                    ></option>
+
+                </select>
+
+
+            </div>
+
+            <button class="btn btn-primary m-2" type="submit">Guardar</button>
+
+        </form>
+
+
+
+
+
+    </div>
+
+</div>
+
+
+</body>
+</html>

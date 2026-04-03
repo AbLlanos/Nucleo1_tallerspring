@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<nav class="navbar bg-body-tertiary">
+    <div class="container-fluid">
+        <a class="navbar-brand">LibroMax</a>
+        <form class="d-flex" role="search">
+            <a th:href="@{/libro/lista}" class="btn btn-primary m-2">Regresar</a>
+        </form>
+    </div>
+</nav>
+
+<div class="d-flex vh-1000 text-center justify-content-center align-items-center bg-dark ">
+
+    <div class="bg-light rounded p-5 mt-5 mb-5 ">
+
+        <form th:action="@{/libro/guardar}" th:object="${libro}" method="post">
+
+            <h1>Edición de libro</h1>
+
+            <input type="hidden" th:field="*{id}">
+
+            <h4 class="pt-2">Debe llenar todos los campos obligatoriamente</h4>
+
+            <div class="m-2">
+                <label>Ingrese el título</label>
+
+                <input class="form-control" th:field="*{titulo}" th:value="${titulo}" >
+
+                <span class="text-danger" th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}"></span>
+
+            </div>
+
+            <div class="m-2">
+
+                <label>ingrese el autor</label>
+                <input class="form-control" th:field="*{autor}" th:value="${autor}">
+                <span class="text-danger" th:if="${#fields.hasErrors('autor')}" th:errors="*{autor}"></span>
+
+            </div>
+
+            <div class="m-2">
+
+                <label>Ingrese la descripción</label>
+                <input class="form-control" th:field="*{descripcion}" th:value="${descripcion}">
+                <span class="text-danger" th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}"> </span>
+
+            </div>
+
+            <div class="m-2">
+
+                <label>Ingrese el precio</label>
+                <input class="form-control" min="1" type="number" th:field="*{precio}" th:value="${precio}">
+                <span class="text-danger" th:if="${#fields.hasErrors('precio')}" th:errors="*{precio}"></span>
+
+            </div>
+
+            <div class="m-2">
+
+                <label>Seleccione una categoría</label>
+
+                <select class="form-control" name="categoria" >
+
+                    <!--th:select = "${cat.id} = ${libro.categoria.id}}" Como accede al id-->
+                    <option th:each="cat : ${categoria}"
+                            th:value="${cat.id}"
+                            th:text="${cat.nombre}"
+
+                            th:selected ="${cat.id} == ${libro.categoria.id}" ></option>
+
+                </select>
+
+
+            </div>
+
+            <button class="btn btn-primary" type="submit">Guardar</button>
+
+
+        </form>
+
+
+    </div>
+
+
+
+
+</div>
+
+
+
+</body>
+</html>
