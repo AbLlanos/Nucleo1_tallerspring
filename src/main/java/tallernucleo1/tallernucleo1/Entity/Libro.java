@@ -14,8 +14,8 @@ public class Libro {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank(message = "El titulo es obligatorio")
-    @Size(min = 3, max = 100, message = "El titulo debe tener entre 3 y 100 caracterés")
+    @NotBlank(message = "El título es obligatorio")
+    @Size(min = 3, max = 100, message = "El título debe tener entre 3 y 100 caracterés")
     private String titulo;
 
     @NotBlank(message = "El autor es obligatorio")

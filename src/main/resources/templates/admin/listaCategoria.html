@@ -21,7 +21,7 @@
 
 
 
-<h1 class="text-center">Categorias</h1>
+    <h1 >Categorias</h1>
 
 
     <form th:action="@{/categoria/lista}" th:object="${categoria}" method="get">
@@ -29,54 +29,55 @@
 
         <div class="d-flex align-items-center gap-2 m-4">
             <input class="form-control" placeholder="Ingrese el nombre" name="buscarnombre">
-            <button type="submit" class="btn btn-primary">Filtrar</button>
+            <button type="submit" class="btn btn-danger">Filtrar</button>
         </div>
     </form>
 
 
 
-    <a th:href="@{/categoria/registro}" class="btn btn-primary text-center">Crear nueva categoría</a>
+    <a th:href="@{/categoria/registro}" class="btn btn-success text-center m-3">Crear nueva categoría</a>
+
+<div class="table-responsive" style="max-height:200px ; overflow-y: auto">
+
+    <table class="table">
+
+        <thead class="table-dark">
+
+            <tr>
+
+                <td>ID</td>
+                <td>Nombre</td>
+                <td>Descripción</td>
+                <td>Editar</td>
+                <td>Eliminar</td>
+
+            </tr>
+
+        </thead>
+
+        <tbody th:each="cat: ${categoria}">
+
+            <tr>
+
+                <td th:text="${cat.id}">ID</td>
+                <td th:text="${cat.nombre}" >Nombre</td>
+                <td th:text="${cat.descripcion}">Descripción</td>
+                <td>
+                    <a class="btn btn-secondary" th:href="@{/categoria/editar/{id}(id=${cat.id})}">Editar</a>
+                </td>
+                <td>
+                    <a class="btn btn-danger" th:href="@{/categoria/eliminar/{id}(id=${cat.id})}">Eliminar</a>
+                </td>
+
+            </tr>
 
 
-<table class="table text-center mt-2">
-
-    <thead class="table-dark">
-
-        <tr>
-
-            <td>ID</td>
-            <td>Nombre</td>
-            <td>Descripción</td>
-            <td>Editar</td>
-            <td>Eliminar</td>
-
-        </tr>
-
-    </thead>
-
-    <tbody th:each="cat: ${categoria}">
-
-        <tr>
-
-            <td th:text="${cat.id}">ID</td>
-            <td th:text="${cat.nombre}" >Nombre</td>
-            <td th:text="${cat.descripcion}">Descripción</td>
-            <td>
-                <a class="btn btn-danger" th:href="@{/categoria/editar/{id}(id=${cat.id})}">Editar</a>
-            </td>
-            <td>
-                <a class="btn btn-secondary" th:href="@{/categoria/eliminar/{id}(id=${cat.id})}">Eliminar</a>
-            </td>
-
-        </tr>
+        </tbody>
 
 
-    </tbody>
+    </table>
 
-
-</table>
-
-
+    </div>
 </div>
 
 </body>

@@ -67,7 +67,7 @@
 
                 <input class="form-control" type="text" placeholder="password o contraseña" th:field="*{password}">
 
-                <span class="text-danger" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
+                <span class="text-danger" type="password"  th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
 
             </div>
 

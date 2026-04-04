@@ -8,39 +8,86 @@
 </head>
 <body>
 
-<form th:action="@{/}"></form>
+<nav class="navbar bg-body-tertiary">
+    <div class="container-fluid">
+        <a class="navbar-brand">LibroMax</a>
+        <form class="d-flex" role="search">
+            <a th:href="@{/admin/perfil}" class="btn btn-primary m-2">Regresar</a>
+        </form>
+    </div>
+</nav>
 
-<table class="table">
-    <thead>
-    <tr>
-        <th scope="col">#</th>
-        <th scope="col">First</th>
-        <th scope="col">Last</th>
-        <th scope="col">Handle</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr>
-        <th scope="row">1</th>
-        <td>Mark</td>
-        <td>Otto</td>
-        <td>@mdo</td>
-    </tr>
-    <tr>
-        <th scope="row">2</th>
-        <td>Jacob</td>
-        <td>Thornton</td>
-        <td>@fat</td>
-    </tr>
-    <tr>
-        <th scope="row">3</th>
-        <td>John</td>
-        <td>Doe</td>
-        <td>@social</td>
-    </tr>
-    </tbody>
-</table>
+<div class="vh-100 justify-content-center align-items-center text-center p-2">
 
+    <h1>Usuarios</h1>
+
+
+
+    <form  class="m-3" th:action="@{/admin/lista}" th:object="${usuario}" method="get">
+
+        <label>Ingrese el nombre del usuario</label>
+
+        <div class="d-flex gap-2">
+
+            <input class="form-control" placeholder="Ingresar nombre" name="buscarnombre">
+
+            <button class="btn btn-danger">Filtrar</button>
+
+        </div>
+
+
+
+
+    </form>
+
+
+    <div class="table-responsive" >
+
+        <table class="table" style="max-height:200px ; overflow-y:auto">
+
+            <thead>
+
+                <tr class="table-dark">
+
+                    <td>ID</td>
+                    <td>Nombre</td>
+                    <td>Teléfono</td>
+                    <td>Email</td>
+                    <td>Rol</td>
+                    <td>Eliminar</td>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            <tr th:each = " usu : ${usuario} ">
+
+                <td th:text="${usu.id}">ID</td>
+                <td th:text="${usu.nombre}">Nombre</td>
+                <td th:text="${usu.telefono}">Teléfono</td>
+                <td th:text="${usu.email}">Email</td>
+                <td th:text="${usu.rol}">Rol</td>
+
+                <td>
+
+                    <a th:href="@{/admin/eliminar/{id}(id = ${usu.id})}" class="btn btn-danger"> Eliminar</a>
+
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+
+
+</div>
 
 
 </body>

@@ -18,7 +18,7 @@ public class SeguridadConfiguracion {
         httpSecurity.authorizeHttpRequests(auth -> auth
                 .requestMatchers("/","/usuario/**","/login","/postLogin").permitAll()
                 .requestMatchers("/factura/**").hasRole("USER")
-                .requestMatchers("/categoria/**","/libro/**").hasRole("ADMIN")
+                .requestMatchers("/categoria/**","/libro/**","/admin").hasRole("ADMIN")
                 .anyRequest().authenticated()
 
         ). formLogin( login -> login

@@ -21,7 +21,7 @@ public class UsuarioController {
     //Listar
 
     @GetMapping("/listar")
-    public String listar(@RequestParam("buscarnombre") String buscarnombre, Model model){
+    public String listar(@RequestParam(value = "buscarnombre" ,required = false, defaultValue = "") String buscarnombre, Model model){
 
         List<Usuario> usuarios ;
 

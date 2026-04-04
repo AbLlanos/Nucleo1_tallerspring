@@ -25,6 +25,9 @@
 
             <h1>Iniciar sesión</h1>
 
+            <h5 class="text-secondary">Debe llenar todos los campos</h5>
+
+
             <div th:if="${param.error}" class="alert alert-danger" role="alert">
                 Credenciales inválidas
             </div>
@@ -32,8 +35,6 @@
             <div th:if="${param.logout}" class="alert alert-success" role="alert">
                 Sesión cerrada correctamente
             </div>
-
-            <h4>Debe llenar todos los campos</h4>
 
             <div>
                 <label>Ingrese su email</label>
@@ -46,18 +47,12 @@
             <div>
                 <label>Ingrese su contraseña</label>
 
-                <input class="form-control" placeholder="contraseña" type="text" name="password">
+                <input class="form-control" placeholder="contraseña" type="password" name="password">
 
 
             </div>
 
-            <button class="btn btn-primary m-3">Guardar</button>
-
-            <a th:href="@{/factura/lista}" class="btn btn-primary m-2">Pruebas- usuario</a>
-
-            <a th:href="@{/admin/perfil}" class="btn btn-primary m-2">Pruebas- admin</a>
-
-
+            <button class="btn btn-danger m-3">Iniciar sesión</button>
 
         </form>
 

@@ -26,7 +26,7 @@
 
             <h1>Registro de factura</h1>
 
-            <h4 class="mt-4">Debe llenar todos los campos</h4>
+            <h4 class="mt-2 text-secondary">Debe llenar todos los campos</h4>
 
             <input type="hidden" th:field="*{id}">
 
@@ -44,7 +44,7 @@
 
                 <label>Seleccione el libro</label>
 
-                <select class="form-control" name="libro">
+                <select class="form-control" name="libro" >
                     <option th:each="lib : ${libro}"
                             th:value="${lib.id}"
                             th:text="${lib.titulo}"

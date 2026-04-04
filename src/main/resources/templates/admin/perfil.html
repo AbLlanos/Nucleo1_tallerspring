@@ -22,44 +22,48 @@
 
 <h1 class="p-2 text-center">Perfil de administrador</h1>
 
-<div class="d-flex justify-content-center align-items-center">
+<div class="m-2 bg-secondary rounded">
 
 
+    <div class="row justify-content-center align-items-stretch text-center">
 
-    <div class="m-3 bg-secondary rounded text-center justify-content-center align-items-center" style="width:100%; height:30%">
+        <div class="col-lg-3 col-md-12 m-2 " >
 
-
-        <div class="row p-4 justify-content-center align-items-center" style="height:30%" >
-            <div class="col-sm-4 mb-3 mb-sm-0 justify-content-center align-items-center">
-                <div class="card justify-content-center align-items-center">
-                    <div class="card-body justify-content-center align-items-center">
-                        <h5 class="card-title">Usuario</h5>
-                        <a th:href="@{/usuario/lista}" class="btn btn-primary">Lista de usuarios</a>
-                    </div>
+            <div class="card h-100" >
+                <div class="card-body d-flex flex-column ">
+                    <h5 class="card-title">Usuario</h5>
+                    <h6 class="text-secondary">Modificar credenciales de un usuario</h6>
+                    <a th:href="@{/admin/lista}"  class="btn btn-primary mt-auto">Lista de usuarios</a>
                 </div>
             </div>
-            <div class="col-sm-4">
-                <div class="card" style="height:600">
-                    <div class="card-body">
-                        <h5 class="card-title">Libro</h5>
-                        <a th:href="@{/libro/lista}" class="btn btn-primary">Lista de libro</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-sm-4">
-                <div class="card" style="height:600">
-                    <div class="card-body">
-                        <h5 class="card-title">Categoria</h5>
-                        <a th:href="@{/categoria/lista}" class="btn btn-primary">Lista de Categoria</a>
-                    </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-12 m-2">
+            <div class="card h-100">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">Libro</h5>
+                    <h6 class="text-secondary">Añadir un libro y relacionar con una categiría preexistente</h6>
+                    <a th:href="@{/libro/lista}" class="btn btn-primary mt-auto">Lista de libro</a>
                 </div>
             </div>
         </div>
 
-
+        <div class="col-lg-3 col-md-12 m-2">
+            <div class="card h-100">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">Categoria</h5>
+                    <h6 class="text-secondary">Añadir una categoría</h6>
+                    <a th:href="@{/categoria/lista}" class="btn btn-primary mt-auto">Lista de Categoria</a>
+                </div>
+            </div>
+        </div>
     </div>
 
+
 </div>
+
+
 
 </body>
 </html>

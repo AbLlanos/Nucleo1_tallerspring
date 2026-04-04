@@ -66,7 +66,7 @@
 
                 <label>Seleccione una categoría</label>
 
-                <select class="form-control" name="categoria" >
+                <select class="form-control" name="categoria"  required>
 
                     <!--th:select = "${cat.id} = ${libro.categoria.id}}" Como accede al id-->
                     <option th:each="cat : ${categoria}"
@@ -80,7 +80,7 @@
 
             </div>
 
-            <button class="btn btn-primary" type="submit">Guardar</button>
+            <button class="btn btn-primary" type="submit">Actualizar</button>
 
 
         </form>

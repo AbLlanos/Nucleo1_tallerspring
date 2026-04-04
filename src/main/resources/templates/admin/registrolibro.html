@@ -27,7 +27,7 @@
 
             <input type="hidden" th:field="*{id}">
 
-            <h4 class="pt-2">Debe llenar todos los campos obligatoriamente</h4>
+            <h4 class="pt-2 text-secondary">Debe llenar todos los campos obligatoriamente</h4>
 
             <div class="m-2">
                 <label>Ingrese el título</label>
@@ -40,7 +40,7 @@
 
             <div class="m-2">
 
-                <label>ingrese el autor</label>
+                <label>Ingrese el autor</label>
                 <input class="form-control" th:field="*{autor}">
                 <span class="text-danger" th:if="${#fields.hasErrors('autor')}" th:errors="*{autor}"></span>
 
@@ -66,8 +66,7 @@
 
                 <label>Seleccione una categoría</label>
 
-                <select class="form-control" name="categoria" th:field="*{categoria}">
-                    <option value="" disabled selected>Seleccione una opción</option>
+                <select class="form-control" name="categoria" required>
                     <option th:each="cat : ${categoria}"
                             th:value="${cat.id}"
                             th:text="${cat.nombre}"></option>
